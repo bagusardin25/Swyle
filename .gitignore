@@ -19,6 +19,7 @@ server/.cargo/
 *.bin
 .claude/
 
-# Internal documents. Only the README is public.
+# Internal documents. The README is public, and the agents' briefs are part of the server.
 *.md
 !/README.md
+!/server/agents/*.md

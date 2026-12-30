@@ -56,7 +56,7 @@ Open http://localhost:3100.
 
 The server is written in Rust (1.94 or newer) and lives in `server/`. It needs Postgres 15 or newer, FFmpeg, a [whisper.cpp model](https://huggingface.co/ggerganov/whisper.cpp) and a Claude API key. Building whisper.cpp takes CMake, a C++ compiler and libclang.
 
-> The briefs that give each agent its character (`server/agents/*.md`) aren't published. They are compiled into the server, so it doesn't build from a fresh clone without them.
+Each agent's character lives in `server/agents/`. Those files are compiled into the server, so a change there takes effect after the next build.
 
 ```bash
 cp .env.example .env   # fill it in
