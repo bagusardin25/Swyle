@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-anybody), "Arial Black", sans-serif;
+  --font-sans: var(--font-onest), system-ui, sans-serif;
+}
+@theme {
+  --color-ink: #17121c;
+  --color-paper: #fffdf7;
+  --color-fog: #efece4;
+  --color-line: #d9d4c8;
+  --color-soft: #5d5665;
+  --color-sam: #ffc91f;
+  --color-pink: #ff7ab8;
+  --color-vera: #08794e;
+  --color-idris: #d1281e;
+}
+
+@layer base {
+  html { background: var(--color-paper); color: var(--color-ink); -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); font-size: 1rem; line-height: 1.5; text-rendering: optimizeLegibility; }
+  h1, h2, h3, p, figure, ul, ol { margin: 0; }
+  button:not(:disabled), [role="button"], summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; border-radius: 6px; }
+  .on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--color-paper); }
+  ::selection { background: var(--color-sam); color: var(--color-ink); }
+}
+
+@layer components {
+  .poster { font-family: var(--font-display); font-weight: 900; line-height: 0.84; letter-spacing: -0.015em; text-transform: uppercase; }
+  .title { font-family: var(--font-display); font-weight: 850; font-variation-settings: "wdth" 88; line-height: 0.98; letter-spacing: -0.015em; text-wrap: balance; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.6rem 1.25rem; border-radius: 999px; font-weight: 650; line-height: 1.2; transition: transform 160ms ease, background-color 160ms ease, color 160ms ease; }
+  .btn:active:not(:disabled) { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-ink { background: var(--color-ink); color: var(--color-paper); }
+  .btn-ink:hover:not(:disabled) { background: #34293f; }
+  .btn-paper { background: var(--color-paper); color: var(--color-ink); }
+  .btn-paper:hover:not(:disabled) { background: var(--color-sam); }
+  .btn-line { box-shadow: inset 0 0 0 2px currentColor; }
+  .btn-line:hover:not(:disabled) { background: color-mix(in srgb, currentColor 12%, transparent); }
+  .field { width: 100%; border-radius: 14px; background: var(--color-paper); box-shadow: inset 0 0 0 2px var(--color-ink); padding: 0.7rem 0.95rem; color: var(--color-ink); }
+  .field::placeholder { color: var(--color-soft); }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+.rise { animation: rise 420ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+/* No transition at all: even 1ms would make a script that sets a size read back the old one, which broke the poster lines. */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+@keyframes draw { from { stroke-dashoffset: 1; } }
+
+@keyframes quip { 0% { opacity: 0; transform: translateX(-50%) scale(0.4) translateY(24px); } 100% { opacity: 1; transform: translateX(-50%) scale(1) translateY(0); } }
+.quip { transform: translateX(-50%); transform-origin: 50% 120%; animation: quip 420ms cubic-bezier(0.3, 1.7, 0.5, 1) backwards; }
+
+@keyframes blink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(0.08); } }
+@keyframes giggle { 0%, 100% { transform: none; } 20% { transform: scale(1.12, 0.86); } 45% { transform: translateY(-14%) scale(0.94, 1.08) rotate(-7deg); } 70% { transform: scale(1.08, 0.92) rotate(5deg); } }
+.face { transform-origin: 50% 90%; }
+.face:hover, :is(a, button):hover > .face { animation: giggle 520ms ease-out; }
+.face-eyes { transform-box: fill-box; transform-origin: 50% 50%; animation: blink 4.6s calc(var(--late) * -1) infinite; }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Things that come in once. Without motion, or without scripts, they are simply there. */
+.motion .reveal { transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms), opacity 600ms ease-out var(--delay, 0ms), clip-path 900ms cubic-bezier(0.65, 0, 0.2, 1) var(--delay, 0ms); }
+.motion .reveal:not([data-seen]) { opacity: 0; }
+.motion .reveal[data-from="left"]:not([data-seen]) { transform: translate3d(-4.5rem, 0, 0); }
+.motion .reveal[data-from="right"]:not([data-seen]) { transform: translate3d(4.5rem, 0, 0); }
+.motion .reveal[data-from="up"]:not([data-seen]) { transform: translate3d(0, 5rem, 0); }
+.motion .reveal[data-from="settle"]:not([data-seen]) { transform: translate3d(0, 1.4rem, 0); }
+.motion .reveal[data-from="wipe"] { clip-path: inset(-10% -2% -10% -2%); }
+.motion .reveal[data-from="wipe"]:not([data-seen]) { opacity: 1; clip-path: inset(-10% 102% -10% -2%); }
+.word { display: inline-block; overflow: clip; overflow-clip-margin: 0.02em; padding-block: 0.12em 0.2em; margin-block: -0.12em -0.2em; vertical-align: top; }
+.word > span { display: inline-block; }
+.motion .word > span { transition: transform 950ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms); }
+.motion :not([data-seen]) > span > .word > span { transform: translate3d(0, 125%, 0) rotate(5deg); }
+.slam { transform-origin: 0 60%; }
+.motion .slam { transition: transform 1050ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms), opacity 350ms linear var(--delay, 0ms); }
+.motion .slam:not([data-seen]) { opacity: 0; }
+.motion .slam[data-from="left"]:not([data-seen]) { transform: translate3d(-60%, 0, 0); }
+.motion .slam[data-from="right"]:not([data-seen]) { transform: translate3d(60%, 0, 0); }
+.motion .slam[data-from="up"]:not([data-seen]) { transform: translate3d(0, 70%, 0); }
+.motion .slam[data-from="stretch"]:not([data-seen]) { transform: scale3d(0.12, 1, 1); }
+
+/* The team panels: a slide everyone shares, then words that rise line by line. */
+.panel { transition: left 760ms cubic-bezier(0.22, 0.9, 0.2, 1), width 760ms cubic-bezier(0.22, 0.9, 0.2, 1), background-color 420ms ease, transform 1000ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms); }
+.motion .team:not([data-seen]) .panel { transform: translate3d(0, 101%, 0); }
+.figure { transition: left 760ms cubic-bezier(0.22, 0.9, 0.2, 1); }
+.detail .line { display: block; overflow: clip; overflow-clip-margin: 0.1em; padding-block: 0.05em; }
+@keyframes line-in { from { transform: translate3d(0, 112%, 0); } }
+@keyframes line-out { to { opacity: 0; transform: translate3d(0, -14px, 0); } }
+.motion .detail .line > span { animation: line-in 720ms cubic-bezier(0.16, 1, 0.3, 1) backwards; animation-delay: 260ms; }
+.motion .detail div .line > span { animation-delay: 330ms; }
+.motion .detail div .line + .line > span { animation-delay: 400ms; }
+.motion .detail > p.line > span { animation-delay: 470ms; }
+.motion .team:not([data-seen]) .detail .line > span { animation-play-state: paused; }
+.motion .detail[data-leaving] { animation: line-out 220ms ease-in forwards; }
+.motion .detail[data-leaving] .line > span { animation: none; }
+
+@keyframes card { from { opacity: 0; transform: translate3d(5rem, 0, 0) rotate(2deg); } }
+@keyframes strike { from { background-size: 0 3px; } }
+.strike { color: var(--color-soft); background: linear-gradient(#d1281e, #d1281e) 0 58% / 100% 3px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.motion .card { animation: card 760ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms) backwards; }
+.motion .card .strike { animation: strike 520ms ease-in-out calc(var(--delay, 0ms) + 620ms) backwards; }
+.motion ul:not([data-seen]) > .card, .motion ul:not([data-seen]) > .card .strike { animation-play-state: paused; }
