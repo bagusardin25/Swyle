@@ -1,0 +1,24 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Build output and dependencies
+node_modules/
+.next/
+target/
+*.tsbuildinfo
+next-env.d.ts
+__pycache__/
+
+# Local data, models and machine settings
+/media/
+.data/
+server/data/
+server/.cargo/
+*.bin
+.claude/
+
+# Internal documents. Only the README is public.
+*.md
+!/README.md
