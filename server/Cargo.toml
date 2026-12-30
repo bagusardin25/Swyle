@@ -1,0 +1,46 @@
+[package]
+name = "swyle-server"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.94.1"
+publish = false
+
+[features]
+default = ["speech"]
+# whisper.cpp, compiled in. Turn it off for a quick build that only serves the API.
+speech = ["dep:whisper-rs"]
+
+[dependencies]
+anthropic = { version = "=0.5.0", features = ["schemars"] }
+axum = { version = "0.8.9", features = ["multipart", "macros"] }
+tower-http = { version = "0.7.1", features = ["cors", "trace", "fs", "limit"] }
+tokio = { version = "1.55.1", features = ["macros", "rt-multi-thread", "signal", "process", "fs", "sync", "time", "io-util"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+sqlx = { version = "0.9.1", default-features = false, features = ["postgres", "runtime-tokio", "tls-rustls", "macros", "migrate", "uuid", "chrono", "json"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+schemars = "1.2.3"
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "2.0.27"
+anyhow = "1"
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
+futures = "0.3"
+dotenvy = "0.15"
+base64 = "0.22"
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls"] }
+resvg = "0.51.0"
+ttf-parser = "0.25"
+whisper-rs = { version = "0.16.0", optional = true }
+
+[dev-dependencies]
+anthropic = { version = "=0.5.0", features = ["schemars", "test-util"] }
+tempfile = "3"
+http = "1"
+http-body-util = "0.1"
+tower = { version = "0.5", features = ["util"] }
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
