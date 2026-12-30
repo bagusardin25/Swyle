@@ -1,0 +1,9 @@
+{
+  "mon-v1": ["setup", "sweep"],
+  "mon": ["sweep", "soft"],
+  "thu-v1": ["passport"],
+  "thu": ["flat", "passport"],
+  "sat": ["ceiling", "window"],
+  "spare-rim": ["rim"],
+  "spare-setup": ["setup", "sweep"]
+}

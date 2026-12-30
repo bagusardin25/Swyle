@@ -1,0 +1,10 @@
+{
+  "flat": { "at": 38, "clip": "flat", "said": "This photo is flat. And the camera isn't the problem." },
+  "setup": { "at": 130, "clip": "setup", "said": "So, basically, I've got one lamp and three bits of fruit." },
+  "sweep": { "at": 144, "clip": "sweep", "said": "Watch the orange. I'm only moving the lamp. It was flat, and now it's round." },
+  "rim": { "at": 302, "clip": "rim", "said": "Now put the light behind it. You get a glowing edge for free." },
+  "soft": { "at": 372, "clip": "soft", "said": "Same lamp, just bigger. Watch the edge of that shadow melt." },
+  "passport": { "at": 520, "clip": "passport", "said": "And that's why your passport photo looks like that." },
+  "ceiling": { "at": 655, "clip": "ceiling", "said": "Turn off the ceiling light. It's why your dinner looks sad." },
+  "window": { "at": 750, "clip": "window", "said": "No lamp? Stand next to a window. Same trick, and it's free." }
+}
